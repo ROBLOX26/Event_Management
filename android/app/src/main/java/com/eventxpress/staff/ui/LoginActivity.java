@@ -1,0 +1,78 @@
+package com.eventxpress.staff.ui;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import com.eventxpress.staff.databinding.ActivityLoginBinding;
+import com.eventxpress.staff.network.ApiClient;
+import com.eventxpress.staff.network.ApiModels.AuthResponse;
+import com.eventxpress.staff.network.ApiModels.LoginRequest;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class LoginActivity extends AppCompatActivity {
+
+    private ActivityLoginBinding binding;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        String existingToken = ApiClient.getToken(this);
+        if (existingToken != null && !existingToken.isEmpty()) {
+            startActivity(new Intent(this, ScannerActivity.class));
+            finish();
+            return;
+        }
+
+        binding = ActivityLoginBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        binding.etEmail.setText("staff@eventxpress.io");
+        binding.etPassword.setText("password123");
+
+        binding.btnLogin.setOnClickListener(v -> attemptLogin());
+    }
+
+    private void attemptLogin() {
+        String email = binding.etEmail.getText().toString().trim();
+        String password = binding.etPassword.getText().toString();
+        if (email.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Enter staff email and password", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        binding.btnLogin.setEnabled(false);
+        ApiClient.create(this).login(new LoginRequest(email, password)).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<AuthResponse> call, @NonNull Response<AuthResponse> response) {
+                binding.btnLogin.setEnabled(true);
+                AuthResponse body = response.body();
+                if (response.isSuccessful() && body != null) {
+                    if (body.authorities == null || !body.authorities.contains("checkin:write")) {
+                        Toast.makeText(
+                                LoginActivity.this,
+                                "Access denied: ROLE_STAFF or ROLE_ADMIN required.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                    } else {
+                        ApiClient.saveSession(LoginActivity.this, body);
+                        startActivity(new Intent(LoginActivity.this, ScannerActivity.class));
+                        finish();
+                    }
+                } else {
+                    Toast.makeText(LoginActivity.this, "Login failed (" + response.code() + ")", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<AuthResponse> call, @NonNull Throwable t) {
+                binding.btnLogin.setEnabled(true);
+                Toast.makeText(LoginActivity.this, "Backend unreachable: " + t.getLocalizedMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+}

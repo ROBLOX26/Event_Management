@@ -1,0 +1,25 @@
+# Build output
+backend/target/
+frontend/dist/
+web/dist/
+android/.gradle/
+android/build/
+android/app/build/
+*.tsbuildinfo
+
+# Dependencies
+frontend/node_modules/
+web/node_modules/
+
+# Local env / editor
+.env
+.env.*
+android/local.properties
+*.local
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+.DS_Store
+# Office lock files created while a document is open
+~$*

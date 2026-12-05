@@ -1,0 +1,72 @@
+:root {
+  --ex-bg: #0f172a;
+  --ex-surface: #162032;
+  --ex-surface-alt: #1e293b;
+  --ex-border: rgba(56, 189, 248, 0.25);
+  --ex-blue: #38bdf8;
+  --ex-coral: #fb7185;
+  --ex-amber: #f97316;
+  --ex-text: #f1f5f9;
+  --ex-muted: #94a3b8;
+}
+
+body {
+  background-color: var(--ex-bg);
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ex-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.ex-card {
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ex-navbar {
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ex-border);
+}
+
+.ex-badge-blue {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--ex-blue);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.ex-badge-coral {
+  background: rgba(249, 115, 22, 0.15);
+  color: #fdba74;
+  border: 1px solid rgba(249, 115, 22, 0.4);
+}
+
+.ex-input,
+.ex-select {
+  background-color: var(--ex-surface-alt) !important;
+  color: var(--ex-text) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+}
+
+.ex-input:focus,
+.ex-select:focus {
+  border-color: var(--ex-blue) !important;
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2) !important;
+}
+
+.ex-ticket-stub {
+  background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 14px;
+}
+
+.ex-progress {
+  height: 10px;
+  background-color: rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+}
