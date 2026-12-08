@@ -3,6 +3,7 @@ package com.eventxpress.service;
 import com.eventxpress.dto.AuthDtos;
 import com.eventxpress.exception.ApiException;
 import com.eventxpress.model.User;
+import com.eventxpress.repository.RoleRepository;
 import com.eventxpress.repository.UserRepository;
 import com.eventxpress.security.JwtService;
 import org.springframework.http.HttpStatus;
@@ -17,13 +18,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
 
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final NotificationService notificationService;
 
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                       JwtService jwtService, NotificationService notificationService) {
+    public AuthService(UserRepository userRepository, RoleRepository roleRepository,
+                       PasswordEncoder passwordEncoder, JwtService jwtService,
+                       NotificationService notificationService) {
         this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.notificationService = notificationService;
@@ -53,6 +57,7 @@ public class AuthService {
         user.setPhone(req.phone().trim());
         user.setPasswordHash(passwordEncoder.encode(req.password()));
         user.setRole(User.Role.ATTENDEE);
+        roleRepository.findByName(User.Role.ATTENDEE.name()).ifPresent(user::setRoleEntity);
         user.setStatus(User.UserStatus.ACTIVE);
         user.setOrganization(req.organization() == null || req.organization().isBlank() ? "Independent" : req.organization().trim());
         userRepository.save(user);

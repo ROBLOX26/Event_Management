@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ex_bg_canvas">#F4F0FF</color>
+    <color name="ex_surface">#FFFFFF</color>
+    <color name="ex_surface_soft">#F2EFFC</color>
+    <color name="ex_input_bg">#F6F5FB</color>
+    <color name="ex_primary_pink">#E255F2</color>
+    <color name="ex_primary_pink_dark">#CD3CE0</color>
+    <color name="ex_pink_tint">#FBE9FD</color>
+    <color name="ex_navy">#262B5C</color>
+    <color name="ex_text_primary">#1B1B3A</color>
+    <color name="ex_text_secondary">#4E5273</color>
+    <color name="ex_text_muted">#8A8FA8</color>
+    <color name="ex_border">#ECEAF6</color>
+    <color name="ex_success">#10B981</color>
+    <color name="ex_warning">#F59E0B</color>
+    <color name="ex_danger">#EF4444</color>
+</resources>

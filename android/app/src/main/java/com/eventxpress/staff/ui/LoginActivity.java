@@ -23,7 +23,7 @@ public class LoginActivity extends AppCompatActivity {
 
         String existingToken = ApiClient.getToken(this);
         if (existingToken != null && !existingToken.isEmpty()) {
-            startActivity(new Intent(this, ScannerActivity.class));
+            startActivity(new Intent(this, MainActivity.class));
             finish();
             return;
         }
@@ -31,8 +31,21 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        binding.etEmail.setText("staff@eventxpress.io");
-        binding.etPassword.setText("password123");
+        binding.etEmail.setText("aarav.s@example.com");
+        binding.etPassword.setText("Attendee@123");
+
+        binding.btnDemoAttendee.setOnClickListener(v -> {
+            binding.etEmail.setText("aarav.s@example.com");
+            binding.etPassword.setText("Attendee@123");
+        });
+
+        binding.btnDemoStaff.setOnClickListener(v -> {
+            binding.etEmail.setText("organizer@eventxpress.com");
+            binding.etPassword.setText("Organizer@123");
+        });
+
+        binding.tvGoRegister.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class)));
 
         binding.btnLogin.setOnClickListener(v -> attemptLogin());
     }
@@ -41,7 +54,7 @@ public class LoginActivity extends AppCompatActivity {
         String email = binding.etEmail.getText().toString().trim();
         String password = binding.etPassword.getText().toString();
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Enter staff email and password", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Enter email and password", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -51,18 +64,10 @@ public class LoginActivity extends AppCompatActivity {
             public void onResponse(@NonNull Call<AuthResponse> call, @NonNull Response<AuthResponse> response) {
                 binding.btnLogin.setEnabled(true);
                 AuthResponse body = response.body();
-                if (response.isSuccessful() && body != null) {
-                    if (body.authorities == null || !body.authorities.contains("checkin:write")) {
-                        Toast.makeText(
-                                LoginActivity.this,
-                                "Access denied: ROLE_STAFF or ROLE_ADMIN required.",
-                                Toast.LENGTH_LONG
-                        ).show();
-                    } else {
-                        ApiClient.saveSession(LoginActivity.this, body);
-                        startActivity(new Intent(LoginActivity.this, ScannerActivity.class));
-                        finish();
-                    }
+                if (response.isSuccessful() && body != null && body.token != null) {
+                    ApiClient.saveSession(LoginActivity.this, body);
+                    startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                    finish();
                 } else {
                     Toast.makeText(LoginActivity.this, "Login failed (" + response.code() + ")", Toast.LENGTH_SHORT).show();
                 }

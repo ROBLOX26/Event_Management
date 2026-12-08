@@ -18,4 +18,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     @Query("SELECT b FROM Booking b JOIN FETCH b.event e JOIN FETCH e.venue JOIN FETCH b.user WHERE b.id = :id")
     Optional<Booking> findByIdWithDetails(@Param("id") Long id);
+
+    @Query("SELECT b FROM Booking b JOIN FETCH b.event e JOIN FETCH e.venue JOIN FETCH b.user WHERE b.bookingReference = :ref")
+    Optional<Booking> findByBookingReferenceWithDetails(@Param("ref") String ref);
+
+    long countByEventIdAndStatusNot(Long eventId, Booking.BookingStatus status);
 }

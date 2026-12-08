@@ -3,12 +3,18 @@ import type {
     ApiErrorBody,
     AuthResponse,
     BookingItem,
+    CategoryItem,
+    ContactItem,
     DashboardData,
     EventCategory,
     EventItem,
     EventStatus,
     NotificationItem,
     PaymentChannel,
+    PaymentItem,
+    ReviewItem,
+    ScanTicketResponse,
+    TicketItem,
     User,
     UserStatus,
     Venue,
@@ -102,6 +108,8 @@ export const api = {
 
     getDashboard: () => request<DashboardData>("GET", "/dashboard"),
 
+    listCategories: () => request<CategoryItem[]>("GET", "/categories"),
+
     listEvents: (category?: EventCategory | "", q?: string) => {
         const params = new URLSearchParams();
         if (category) params.set("category", category);
@@ -110,12 +118,22 @@ export const api = {
         return request<EventItem[]>("GET", `/events${qs ? `?${qs}` : ""}`);
     },
     getEvent: (id: number) => request<EventItem>("GET", `/events/${id}`),
+    listEventReviews: (eventId: number) => request<ReviewItem[]>("GET", `/events/${eventId}/reviews`),
+    addEventReview: (eventId: number, payload: { rating: number; comment: string }) =>
+        request<ReviewItem>("POST", `/events/${eventId}/reviews`, payload),
+    myReviews: () => request<ReviewItem[]>("GET", "/reviews/mine"),
     listVenues: () => request<Venue[]>("GET", "/venues"),
 
     listBookings: () => request<BookingItem[]>("GET", "/bookings"),
     createBooking: (payload: { eventId: number; seatCount: number; paymentChannel: PaymentChannel; attendeeNotes?: string }) =>
         request<BookingItem>("POST", "/bookings", payload),
     cancelBooking: (id: number) => request<BookingItem>("POST", `/bookings/${id}/cancel`),
+    bookingTickets: (bookingId: number) => request<TicketItem[]>("GET", `/bookings/${bookingId}/tickets`),
+
+    listTickets: () => request<TicketItem[]>("GET", "/tickets"),
+    listPayments: () => request<PaymentItem[]>("GET", "/payments"),
+    submitContact: (payload: { fullName: string; email: string; subject: string; message: string }) =>
+        request<ContactItem>("POST", "/contact", payload),
 
     listNotifications: () => request<NotificationItem[]>("GET", "/notifications"),
     markNotificationRead: (id: number) => request<void>("POST", `/notifications/${id}/read`),
@@ -135,12 +153,44 @@ export const api = {
             ticketPrice: number;
             featured: boolean;
         }) => request<EventItem>("POST", "/admin/events", payload),
+        updateEvent: (
+            id: number,
+            payload: {
+                title: string;
+                description: string;
+                category: EventCategory;
+                venueId: number;
+                startTime: string;
+                endTime: string;
+                totalSeats: number;
+                ticketPrice: number;
+                featured: boolean;
+            }
+        ) => request<EventItem>("PUT", `/admin/events/${id}`, payload),
+        deleteEvent: (id: number) => request<void>("DELETE", `/admin/events/${id}`),
         updateEventStatus: (id: number, status: EventStatus) =>
             request<EventItem>("PATCH", `/admin/events/${id}/status`, { status }),
+        listCategories: () => request<CategoryItem[]>("GET", "/admin/categories"),
+        createCategory: (payload: { code: string; name: string; description?: string; pricingNote?: string; active: boolean }) =>
+            request<CategoryItem>("POST", "/admin/categories", payload),
+        updateCategory: (id: number, payload: { code: string; name: string; description?: string; pricingNote?: string; active: boolean }) =>
+            request<CategoryItem>("PUT", `/admin/categories/${id}`, payload),
         listBookings: () => request<BookingItem[]>("GET", "/admin/bookings"),
         checkInBooking: (id: number) => request<BookingItem>("POST", `/admin/bookings/${id}/checkin`),
+        scanCheckIn: (qrPayload: string) =>
+            request<ScanTicketResponse>("POST", "/checkin/scan", { qrPayload }),
+        listPayments: () => request<PaymentItem[]>("GET", "/admin/payments"),
+        listContacts: () => request<ContactItem[]>("GET", "/admin/contacts"),
         listUsers: () => request<User[]>("GET", "/admin/users"),
         updateUserStatus: (id: number, status: UserStatus) =>
             request<User>("PATCH", `/admin/users/${id}/status`, { status }),
+        downloadCsvReport: async () => {
+            const headers: Record<string, string> = {};
+            const token = tokenStore.get();
+            if (token) headers.Authorization = `Bearer ${token}`;
+            const res = await fetch(BASE_URL + "/admin/reports/csv", { headers });
+            if (!res.ok) throw new ApiError({ status: res.status, message: "Could not download report" });
+            return res.text();
+        },
     },
 };

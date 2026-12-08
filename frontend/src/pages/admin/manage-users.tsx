@@ -28,40 +28,54 @@ export function ManageUsersPage() {
 
     return (
         <div className="space-y-5">
-            <div>
-                <h1 className="text-2xl font-bold text-slate-900">Registered Users</h1>
-                <p className="text-sm text-slate-500">Activate or suspend attendee and organizer accounts.</p>
-            </div>
+            <p className="text-xs font-medium text-[#8B8FA8]">
+                Activate or suspend attendee and organizer accounts.
+            </p>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-2xl border border-[#EFEFF7] bg-white shadow-[0_6px_22px_rgba(37,43,97,0.04)]">
                 <table className="w-full text-left text-sm">
-                    <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+                    <thead className="border-b border-[#F2F1FA] bg-[#F8F7FC] text-xs font-bold text-[#5B5E7D]">
                         <tr>
-                            <th className="p-3">Name</th>
-                            <th className="p-3">Email</th>
-                            <th className="p-3">Organization</th>
-                            <th className="p-3">Role</th>
-                            <th className="p-3">Status</th>
-                            <th className="p-3">Action</th>
+                            <th className="p-3.5">Name</th>
+                            <th className="p-3.5">Email</th>
+                            <th className="p-3.5">Organization</th>
+                            <th className="p-3.5">Role</th>
+                            <th className="p-3.5">Status</th>
+                            <th className="p-3.5">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {users.map((u) => (
-                            <tr key={u.id} className="border-b border-slate-100">
-                                <td className="p-3 font-medium">{u.fullName}</td>
-                                <td className="p-3 text-slate-600">{u.email}</td>
-                                <td className="p-3 text-slate-600">{u.organization}</td>
-                                <td className="p-3"><span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold">{u.role}</span></td>
-                                <td className="p-3">
-                                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                                        u.status === "ACTIVE" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
-                                    }`}>
+                            <tr key={u.id} className="border-b border-[#F4F3FA] hover:bg-[#FCFBFF]">
+                                <td className="p-3.5 font-bold text-[#1C214C]">{u.fullName}</td>
+                                <td className="p-3.5 text-xs text-[#6E7292]">{u.email}</td>
+                                <td className="p-3.5 text-xs text-[#6E7292]">{u.organization}</td>
+                                <td className="p-3.5">
+                                    <span className="rounded-full bg-[#F3F2FA] px-2.5 py-1 text-[11px] font-bold text-[#3B3F6B]">
+                                        {u.role}
+                                    </span>
+                                </td>
+                                <td className="p-3.5">
+                                    <span
+                                        className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                                            u.status === "ACTIVE"
+                                                ? "bg-emerald-50 text-emerald-700"
+                                                : "bg-rose-50 text-rose-600"
+                                        }`}
+                                    >
                                         {u.status}
                                     </span>
                                 </td>
-                                <td className="p-3">
+                                <td className="p-3.5">
                                     {u.role !== "ADMIN" && (
-                                        <button onClick={() => toggleStatus(u)} className="text-xs font-semibold text-sky-600 hover:underline">
+                                        <button
+                                            onClick={() => toggleStatus(u)}
+                                            className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                                                u.status === "ACTIVE"
+                                                    ? "bg-rose-50 text-rose-600 hover:bg-rose-100"
+                                                    : "bg-[#FDF2FA] text-[#EA47C8] hover:bg-[#FCE7F3]"
+                                            }`}
+                                        >
                                             {u.status === "ACTIVE" ? "Suspend" : "Activate"}
                                         </button>
                                     )}

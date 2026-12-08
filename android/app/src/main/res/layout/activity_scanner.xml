@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A">
+    android:background="@color/ex_bg_canvas">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,9 +14,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_marginBottom="12dp">
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/tvStaffHeader"
@@ -24,7 +24,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Staff Ops"
-                android:textColor="#38BDF8"
+                android:textColor="@color/ex_text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -34,7 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Logout"
-                android:textColor="#FB7185" />
+                android:textColor="@color/ex_danger" />
         </LinearLayout>
 
         <Spinner
@@ -42,7 +42,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:background="#1E293B"
+            android:background="@drawable/bg_input_rounded"
             android:padding="10dp" />
 
         <com.google.android.material.materialswitch.MaterialSwitch
@@ -51,7 +51,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:text="Meal / Activity Punch-Card Mode (Double-Dip Guard)"
-            android:textColor="#F1F5F9" />
+            android:textColor="@color/ex_text_secondary" />
 
         <androidx.camera.view.PreviewView
             android:id="@+id/previewView"
@@ -62,28 +62,28 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="14dp">
+            android:layout_marginBottom="14dp"
+            android:orientation="horizontal">
 
             <EditText
                 android:id="@+id/etManualQr"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="#1E293B"
+                android:background="@drawable/bg_input_rounded"
                 android:hint="QR Payload or Ticket Code"
                 android:padding="12dp"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#94A3B8" />
+                android:textColor="@color/ex_text_primary"
+                android:textColorHint="@color/ex_text_muted" />
 
             <Button
                 android:id="@+id/btnVerifyManual"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:backgroundTint="#38BDF8"
+                android:backgroundTint="@color/ex_primary_pink"
                 android:text="Verify"
-                android:textColor="#0F172A"
+                android:textColor="@color/ex_surface"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -91,8 +91,8 @@
             android:id="@+id/cardResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="#1E293B"
-            app:cardCornerRadius="12dp">
+            app:cardBackgroundColor="@color/ex_navy"
+            app:cardCornerRadius="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -105,7 +105,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="READY TO SCAN"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/ex_surface"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 

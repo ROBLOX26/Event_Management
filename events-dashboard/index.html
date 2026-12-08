@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventXpress — Events Management Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="page-frame">
+        <div class="app-shell">
+            <!-- 1. LEFT SIDEBAR -->
+            <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+                <div class="sidebar__top">
+                    <div class="brand-row">
+                        <a href="#" class="brand">
+                            <span class="brand__mark" aria-hidden="true">
+                                <!-- Pink stylized X icon -->
+                                <svg viewBox="0 0 28 28" fill="none">
+                                    <defs>
+                                        <linearGradient id="exLogoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#F26BF5" />
+                                            <stop offset="100%" stop-color="#C937DF" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M5 4L14 14L5 24H10.5L16.5 17L22.5 24H25L16 14L25 4H19.5L14 10.5L8.5 4H5Z" fill="url(#exLogoGrad)" />
+                                </svg>
+                            </span>
+                            <span class="brand__name">EventXpress</span>
+                        </a>
+
+                        <button
+                            id="closeSidebarBtn"
+                            class="sidebar__close"
+                            type="button"
+                            aria-label="Close navigation"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <nav class="nav-list">
+                        <a href="#dashboard" class="nav-item" data-nav="Dashboard">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                            </svg>
+                            <span class="nav-item__label">Dashboard</span>
+                        </a>
+
+                        <a href="#bookings" class="nav-item" data-nav="Bookings">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="4" y="4" width="16" height="16" rx="3" />
+                                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span class="nav-item__label">Bookings</span>
+                        </a>
+
+                        <a href="#invoices" class="nav-item" data-nav="Invoices">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z" stroke-linejoin="round" />
+                                <path d="M9 8h6M9 12h6M9 16h4" stroke-linecap="round" />
+                            </svg>
+                            <span class="nav-item__label">Invoices</span>
+                        </a>
+
+                        <a href="#inbox" class="nav-item" data-nav="Inbox">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                                <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span class="nav-item__label">Inbox</span>
+                        </a>
+
+                        <a href="#calendar" class="nav-item" data-nav="Calendar">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="5" width="18" height="16" rx="2.5" />
+                                <path d="M8 3v4M16 3v4M3 10h18" stroke-linecap="round" />
+                            </svg>
+                            <span class="nav-item__label">Calendar</span>
+                        </a>
+
+                        <a href="#events" class="nav-item nav-item--active" data-nav="Events">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H6a2 2 0 01-2-2v-3a2 2 0 000-4V7z" />
+                                <path d="M10 9v6M14 9v6" stroke-dasharray="2 2" stroke-linecap="round" />
+                            </svg>
+                            <span class="nav-item__label">Events</span>
+                        </a>
+
+                        <a href="#financials" class="nav-item" data-nav="Financials">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M14.5 9.5a2.5 2.5 0 00-5 0c0 2 5 1.5 5 4a2.5 2.5 0 01-5 0M12 6.5v11" stroke-linecap="round" />
+                            </svg>
+                            <span class="nav-item__label">Financials</span>
+                        </a>
+
+                        <a href="#gallery" class="nav-item" data-nav="Gallery">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                                <circle cx="8.5" cy="9.5" r="1.5" />
+                                <path d="M21 16l-5-5-6 6-3-3-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span class="nav-item__label">Gallery</span>
+                        </a>
+
+                        <a href="#feedback" class="nav-item" data-nav="Feedback">
+                            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.8L12 3z" stroke-linejoin="round" />
+                            </svg>
+                            <span class="nav-item__label">Feedback</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="sidebar__bottom">
+                    <!-- Promo Card -->
+                    <div class="promo-card">
+                        <div class="promo-card__art" aria-hidden="true">
+                            <svg viewBox="0 0 120 88" fill="none">
+                                <ellipse cx="60" cy="76" rx="42" ry="7" fill="#EDE6FA" />
+                                <!-- Tablet / Phone -->
+                                <rect x="34" y="10" width="48" height="62" rx="10" fill="#262B5C" />
+                                <rect x="38" y="15" width="40" height="52" rx="6" fill="url(#promoScreen)" />
+                                <rect x="44" y="23" width="20" height="5" rx="2.5" fill="#FFFFFF" opacity="0.92" />
+                                <rect x="44" y="32" width="28" height="4" rx="2" fill="#FFFFFF" opacity="0.7" />
+                                <rect x="44" y="40" width="22" height="4" rx="2" fill="#FFFFFF" opacity="0.7" />
+                                <rect x="44" y="51" width="26" height="9" rx="4.5" fill="#FFFFFF" />
+                                <!-- Floating badge & person silhouette -->
+                                <circle cx="88" cy="28" r="9" fill="#FBE9FD" stroke="#E255F2" stroke-width="2" />
+                                <path d="M84 28l3 3 5-5" stroke="#E255F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="26" cy="40" r="6" fill="#262B5C" />
+                                <path d="M18 68c0-9 16-9 16 0" fill="#E255F2" />
+                                <defs>
+                                    <linearGradient id="promoScreen" x1="38" y1="15" x2="78" y2="67" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F472F8" />
+                                        <stop offset="100%" stop-color="#9B6BFF" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <p class="promo-card__text">
+                            Experience enhanced features and a smoother interface with the latest version of EventXpress
+                        </p>
+                        <button type="button" class="promo-card__btn">Try New Version</button>
+                    </div>
+
+                    <!-- Sign Out -->
+                    <button type="button" class="signout-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke-linecap="round" />
+                            <path d="M16 17l5-5-5-5M21 12H9" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Sign Out</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- RIGHT WORKSPACE -->
+            <div class="workspace">
+                <!-- 2. TOP HEADER -->
+                <header class="topbar">
+                    <div class="topbar__left">
+                        <button id="openSidebarBtn" class="hamburger-btn" type="button" aria-label="Open menu">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <div>
+                            <div class="breadcrumb">
+                                <span class="breadcrumb__parent">Dashboard</span>
+                                <span class="breadcrumb__sep">/</span>
+                                <span class="breadcrumb__current">Events</span>
+                            </div>
+                            <h1 class="page-title">Events</h1>
+                        </div>
+                    </div>
+
+                    <div class="topbar__right">
+                        <button type="button" class="navy-icon-btn navy-icon-btn--notify" aria-label="Notifications">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                <path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linejoin="round" />
+                                <path d="M13.73 21a2 2 0 01-3.46 0" stroke-linecap="round" />
+                            </svg>
+                            <span class="notify-dot" aria-hidden="true"></span>
+                        </button>
+
+                        <button type="button" class="navy-icon-btn" aria-label="Settings">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+                            </svg>
+                        </button>
+
+                        <div class="user-profile">
+                            <img
+                                class="user-profile__avatar"
+                                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23262B5C'/%3E%3Cstop offset='100%25' stop-color='%236B46C1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='80' height='80' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='40' cy='31' r='14' fill='%23F3E8FF'/%3E%3Cpath d='M16 74c4-16 44-16 48 0' fill='%23E255F2'/%3E%3C/svg%3E"
+                                alt="Orlando Laurentius"
+                            />
+                            <div class="user-profile__meta">
+                                <span class="user-profile__name">Orlando Laurentius</span>
+                                <span class="user-profile__role">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- 3. MAIN CONTENT CARD -->
+                <main class="content-card">
+                    <!-- Toolbar Row -->
+                    <div class="toolbar">
+                        <div class="tab-pills" role="tablist" aria-label="Event status tabs">
+                            <button type="button" class="tab-pill tab-pill--active" data-status="active" role="tab" aria-selected="true">
+                                Active (<span id="countActive">48</span>)
+                            </button>
+                            <button type="button" class="tab-pill" data-status="draft" role="tab" aria-selected="false">
+                                Draft (<span id="countDraft">22</span>)
+                            </button>
+                            <button type="button" class="tab-pill" data-status="past" role="tab" aria-selected="false">
+                                Past (<span id="countPast">32</span>)
+                            </button>
+                        </div>
+
+                        <div class="toolbar__controls">
+                            <div class="search-box">
+                                <input
+                                    id="searchInput"
+                                    type="search"
+                                    placeholder="Search event, location, etc"
+                                    aria-label="Search event or location"
+                                />
+                                <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                                </svg>
+                            </div>
+
+                            <button
+                                id="sortFilterBtn"
+                                type="button"
+                                class="navy-circle-sm"
+                                title="Sort: Default (click to cycle)"
+                                aria-label="Sort events"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 6h16M7 12h10M10 18h4" stroke-linecap="round" />
+                                </svg>
+                            </button>
+
+                            <div class="select-pill">
+                                <select id="categorySelect" aria-label="Filter by category">
+                                    <option value="all">All Category</option>
+                                    <option value="Outdoor &amp; Adventure">Outdoor &amp; Adventure</option>
+                                    <option value="Music">Music</option>
+                                    <option value="Fashion">Fashion</option>
+                                    <option value="Health &amp; Wellness">Health &amp; Wellness</option>
+                                    <option value="Art &amp; Design">Art &amp; Design</option>
+                                    <option value="Food &amp; Culinary">Food &amp; Culinary</option>
+                                    <option value="Technology">Technology</option>
+                                </select>
+                                <svg class="select-pill__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+
+                            <div class="select-pill select-pill--calendar">
+                                <svg class="select-pill__left-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <rect x="3" y="5" width="18" height="16" rx="2.5" />
+                                    <path d="M8 3v4M16 3v4M3 10h18" stroke-linecap="round" />
+                                </svg>
+                                <select id="monthSelect" aria-label="Filter by month">
+                                    <option value="all">This Month</option>
+                                    <option value="Apr 2029">April 2029</option>
+                                    <option value="May 2029">May 2029</option>
+                                    <option value="June 2029">June 2029</option>
+                                </select>
+                                <svg class="select-pill__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+
+                            <div class="view-toggle" role="group" aria-label="View mode">
+                                <button id="gridViewBtn" type="button" class="view-toggle__btn view-toggle__btn--active" aria-label="Grid view">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                                    </svg>
+                                </button>
+                                <button id="listViewBtn" type="button" class="view-toggle__btn" aria-label="List view">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Grid / List Container -->
+                    <section id="eventsContainer" class="events-grid" aria-live="polite"></section>
+
+                    <!-- Pagination Bar -->
+                    <div class="pagination-bar">
+                        <div class="showing-control">
+                            <span>Showing</span>
+                            <div class="select-pill select-pill--compact">
+                                <select id="pageSizeSelect" aria-label="Items per page">
+                                    <option value="4">4</option>
+                                    <option value="8" selected>8</option>
+                                    <option value="12">12</option>
+                                </select>
+                                <svg class="select-pill__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span>out of <strong id="totalCountText">48</strong></span>
+                        </div>
+
+                        <div id="paginationControls" class="pagination" aria-label="Pagination"></div>
+                    </div>
+                </main>
+
+                <!-- 4. PAGE FOOTER -->
+                <footer class="page-footer">
+                    <div class="page-footer__left">
+                        <span class="page-footer__copy">Copyright &copy; 2025 EventXpress</span>
+                        <a href="#privacy">Privacy Policy</a>
+                        <a href="#terms">Terms and conditions</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="page-footer__socials" aria-label="Social Links">
+                        <a href="#facebook" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                        </a>
+                        <a href="#x" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#instagram" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        </a>
+                        <a href="#youtube" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/></svg>
+                        </a>
+                        <a href="#linkedin" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+                        </a>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

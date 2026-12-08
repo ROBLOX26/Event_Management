@@ -1,3 +1,4 @@
+import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiError } from "@/lib/api";
@@ -20,7 +21,7 @@ export function LoginPage() {
         try {
             const user = await login(email, password);
             showToast(`Welcome back, ${user.fullName}`);
-            navigate(user.role === "ADMIN" || user.role === "ORGANIZER" ? "/admin" : "/dashboard");
+            navigate(user.role === "ADMIN" || user.role === "ORGANIZER" ? "/admin" : "/events");
         } catch (err) {
             setError(err instanceof ApiError ? err.message : "Could not sign in.");
         } finally {
@@ -34,63 +35,85 @@ export function LoginPage() {
     };
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
-            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="flex min-h-screen items-center justify-center bg-[#F3F1FA] px-4 py-8">
+            <div className="w-full max-w-md rounded-3xl border border-white bg-white p-8 shadow-[0_20px_60px_rgba(37,43,97,0.08)]">
                 <div className="mb-6">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 font-bold text-white">EX</div>
-                    <h1 className="mt-3 text-2xl font-bold text-slate-900">Sign in to EventXpress</h1>
-                    <p className="mt-1 text-sm text-slate-500">Manage events, book tickets, and access your passes.</p>
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EA47C8] to-[#9333EA] text-white shadow-md shadow-pink-500/25">
+                        <Sparkles className="h-5 w-5" />
+                    </div>
+                    <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1C214C]">
+                        Sign in to Event<span className="text-[#EA47C8]">X</span>press
+                    </h1>
+                    <p className="mt-1 text-xs font-medium text-[#8B8FA8]">
+                        Manage events, reserve passes, and track live check-ins.
+                    </p>
                 </div>
 
-                {error && <div className="mb-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</div>}
+                {error && (
+                    <div className="mb-4 rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                        {error}
+                    </div>
+                )}
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                        <label className="mb-1 block text-sm font-medium text-slate-700">Email address</label>
+                        <label className="mb-1.5 block text-xs font-bold text-[#3B3F6B]">Email address</label>
                         <input
                             type="email"
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+                            className="w-full rounded-xl border border-[#EAE8F5] bg-[#F8F7FC] px-3.5 py-2.5 text-sm text-[#1C214C] focus:border-[#EA47C8] focus:bg-white focus:outline-none"
                         />
                     </div>
                     <div>
-                        <label className="mb-1 block text-sm font-medium text-slate-700">Password</label>
+                        <label className="mb-1.5 block text-xs font-bold text-[#3B3F6B]">Password</label>
                         <input
                             type="password"
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"
+                            className="w-full rounded-xl border border-[#EAE8F5] bg-[#F8F7FC] px-3.5 py-2.5 text-sm text-[#1C214C] focus:border-[#EA47C8] focus:bg-white focus:outline-none"
                         />
                     </div>
                     <button
                         disabled={submitting}
-                        className="w-full rounded-lg bg-sky-600 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+                        className="w-full rounded-full bg-gradient-to-r from-[#EA47C8] to-[#D946EF] py-3 text-xs font-bold text-white shadow-md shadow-pink-500/20 transition hover:opacity-95 disabled:opacity-50"
                     >
                         {submitting ? "Signing in..." : "Sign in"}
                     </button>
                 </form>
 
-                <div className="mt-5 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
-                    <div className="mb-1.5 font-semibold text-slate-700">Quick demo accounts:</div>
+                <div className="mt-5 rounded-2xl bg-[#F6F5FB] p-3.5 text-xs text-[#5B5E7D]">
+                    <div className="mb-2 font-bold text-[#1C214C]">Quick demo accounts:</div>
                     <div className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => fillDemo("aarav.s@example.com", "Attendee@123")} className="rounded bg-white px-2 py-1 border border-slate-200 hover:bg-slate-100">
+                        <button
+                            type="button"
+                            onClick={() => fillDemo("aarav.s@example.com", "Attendee@123")}
+                            className="rounded-full border border-[#EAE8F5] bg-white px-3 py-1 font-semibold text-[#252B61] transition hover:border-[#EA47C8] hover:text-[#EA47C8]"
+                        >
                             Attendee
                         </button>
-                        <button type="button" onClick={() => fillDemo("organizer@eventxpress.com", "Organizer@123")} className="rounded bg-white px-2 py-1 border border-slate-200 hover:bg-slate-100">
+                        <button
+                            type="button"
+                            onClick={() => fillDemo("organizer@eventxpress.com", "Organizer@123")}
+                            className="rounded-full border border-[#EAE8F5] bg-white px-3 py-1 font-semibold text-[#252B61] transition hover:border-[#EA47C8] hover:text-[#EA47C8]"
+                        >
                             Organizer
                         </button>
-                        <button type="button" onClick={() => fillDemo("admin@eventxpress.com", "Admin@123")} className="rounded bg-white px-2 py-1 border border-slate-200 hover:bg-slate-100">
+                        <button
+                            type="button"
+                            onClick={() => fillDemo("admin@eventxpress.com", "Admin@123")}
+                            className="rounded-full border border-[#EAE8F5] bg-white px-3 py-1 font-semibold text-[#252B61] transition hover:border-[#EA47C8] hover:text-[#EA47C8]"
+                        >
                             Admin
                         </button>
                     </div>
                 </div>
 
-                <p className="mt-5 text-center text-sm text-slate-600">
+                <p className="mt-5 text-center text-xs font-medium text-[#6E7292]">
                     New to EventXpress?{" "}
-                    <Link to="/register" className="font-semibold text-sky-600 hover:underline">
+                    <Link to="/register" className="font-bold text-[#EA47C8] hover:underline">
                         Create an account
                     </Link>
                 </p>

@@ -1,3 +1,4 @@
+import { Bell, CheckCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
@@ -16,15 +17,15 @@ export function NotificationsPage() {
 
     return (
         <div className="space-y-5">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-bold text-slate-900">Notifications</h1>
-                    <p className="text-sm text-slate-500">Booking confirmations, pass check-ins, and updates.</p>
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs font-medium text-[#8B8FA8]">
+                    Booking confirmations, pass check-ins, and account updates.
+                </p>
                 <button
                     onClick={() => api.markAllNotificationsRead().then(load)}
-                    className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium hover:bg-slate-50"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#252B61] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1C214C]"
                 >
+                    <CheckCheck className="h-3.5 w-3.5" />
                     Mark all read
                 </button>
             </div>
@@ -33,19 +34,32 @@ export function NotificationsPage() {
                 {items.map((n) => (
                     <div
                         key={n.id}
-                        className={`flex items-start justify-between gap-4 rounded-xl border p-4 ${
-                            n.readFlag ? "border-slate-200 bg-white" : "border-sky-200 bg-sky-50/40"
+                        className={`flex items-start justify-between gap-4 rounded-2xl border p-4 shadow-[0_4px_16px_rgba(37,43,97,0.03)] ${
+                            n.readFlag
+                                ? "border-[#EFEFF7] bg-white"
+                                : "border-[#F1D5F4] bg-[#FDF7FE]"
                         }`}
                     >
-                        <div>
-                            <div className="font-semibold text-slate-900">{n.title}</div>
-                            <p className="mt-0.5 text-sm text-slate-600">{n.message}</p>
-                            <div className="mt-1 text-xs text-slate-400">{formatDateTime(n.createdAt)}</div>
+                        <div className="flex items-start gap-3">
+                            <div
+                                className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                                    n.readFlag ? "bg-[#F3F2FA] text-[#6E7292]" : "bg-[#EA47C8] text-white"
+                                }`}
+                            >
+                                <Bell className="h-4 w-4" />
+                            </div>
+                            <div>
+                                <div className="text-sm font-bold text-[#1C214C]">{n.title}</div>
+                                <p className="mt-0.5 text-xs leading-relaxed text-[#5B5E7D]">{n.message}</p>
+                                <div className="mt-1.5 text-[11px] font-medium text-[#9A9DB8]">
+                                    {formatDateTime(n.createdAt)}
+                                </div>
+                            </div>
                         </div>
                         {!n.readFlag && (
                             <button
                                 onClick={() => api.markNotificationRead(n.id).then(load)}
-                                className="text-xs font-semibold text-sky-600 hover:underline"
+                                className="shrink-0 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#EA47C8] shadow-xs hover:bg-[#FCE7F3]"
                             >
                                 Mark read
                             </button>

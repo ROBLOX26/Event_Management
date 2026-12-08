@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public final class AuthDtos {
 
@@ -39,7 +40,32 @@ public final class AuthDtos {
     ) {
     }
 
-    public record AuthResponse(String token, UserDto user) {
+    /**
+     * Unified AuthResponse compatible with both Web (`token`, `user`)
+     * and Android Staff/Attendee clients (`userId`, `fullName`, `email`, `role`, `authorities`).
+     */
+    public record AuthResponse(
+            String token,
+            UserDto user,
+            Long userId,
+            String fullName,
+            String email,
+            User.Role role,
+            List<String> authorities
+    ) {
+        public AuthResponse(String token, UserDto user) {
+            this(
+                    token,
+                    user,
+                    user.id(),
+                    user.fullName(),
+                    user.email(),
+                    user.role(),
+                    user.role() == User.Role.ADMIN || user.role() == User.Role.ORGANIZER
+                            ? List.of("checkin:write", "events:write", "bookings:write")
+                            : List.of("bookings:write")
+            );
+        }
     }
 
     public record ProfileUpdateRequest(

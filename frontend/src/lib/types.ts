@@ -4,6 +4,8 @@ export type EventCategory = "CONFERENCE" | "WORKSHOP" | "CONCERT" | "HACKATHON";
 export type EventStatus = "DRAFT" | "PUBLISHED" | "CANCELLED" | "COMPLETED";
 export type BookingStatus = "CONFIRMED" | "CANCELLED" | "CHECKED_IN";
 export type PaymentChannel = "UPI" | "CARD" | "NETBANKING" | "WALLET";
+export type TicketStatus = "VALID" | "USED" | "CANCELLED";
+export type PaymentStatus = "PENDING" | "SUCCESS" | "FAILED" | "REFUNDED";
 
 export interface User {
     id: number;
@@ -19,6 +21,8 @@ export interface User {
 export interface AuthResponse {
     token: string;
     user: User;
+    userId?: number;
+    authorities?: string[];
 }
 
 export interface Venue {
@@ -29,6 +33,15 @@ export interface Venue {
     maxCapacity: number;
     indoor: boolean;
     amenities: string;
+}
+
+export interface CategoryItem {
+    id: number;
+    code: string;
+    name: string;
+    description: string;
+    pricingNote: string;
+    active: boolean;
 }
 
 export interface EventItem {
@@ -70,6 +83,73 @@ export interface BookingItem {
     paymentChannel: PaymentChannel;
     attendeeNotes?: string;
     createdAt: string;
+}
+
+export interface TicketItem {
+    id: number;
+    ticketCode: string;
+    qrPayload: string;
+    bookingId: number;
+    bookingReference: string;
+    eventId: number;
+    eventCode: string;
+    eventTitle: string;
+    venueName: string;
+    venueCity: string;
+    eventStartTime: string;
+    holderName: string;
+    seatNumber: string;
+    status: TicketStatus;
+    issuedAt: string;
+    checkedInAt?: string;
+}
+
+export interface PaymentItem {
+    id: number;
+    transactionRef: string;
+    bookingId: number;
+    bookingReference: string;
+    eventTitle: string;
+    attendeeName: string;
+    amount: number;
+    currency: string;
+    channel: PaymentChannel;
+    gatewayMode: string;
+    maskedAccount: string;
+    status: PaymentStatus;
+    paidAt: string;
+}
+
+export interface ReviewItem {
+    id: number;
+    eventId: number;
+    eventTitle: string;
+    userName: string;
+    rating: number;
+    comment: string;
+    createdAt: string;
+}
+
+export interface ContactItem {
+    id: number;
+    fullName: string;
+    email: string;
+    subject: string;
+    message: string;
+    status: string;
+    createdAt: string;
+}
+
+export interface ScanTicketResponse {
+    accessGranted: boolean;
+    status: string;
+    message: string;
+    ticketCode: string;
+    eventName: string;
+    attendeeName: string;
+    ticketType: string;
+    availability: boolean;
+    checkedInAt?: string;
 }
 
 export interface NotificationItem {

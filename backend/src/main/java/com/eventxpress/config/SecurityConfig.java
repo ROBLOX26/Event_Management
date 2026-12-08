@@ -51,8 +51,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/portal", "/portal/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/**", "/api/venues").permitAll()
-                        .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "ORGANIZER")
+                        .requestMatchers(HttpMethod.POST, "/api/contact").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/**", "/api/venues", "/api/categories").permitAll()
+                        .requestMatchers("/api/admin/**", "/api/stations/**", "/api/checkin/**").hasAnyRole("ADMIN", "ORGANIZER")
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((req, res, e) -> {
