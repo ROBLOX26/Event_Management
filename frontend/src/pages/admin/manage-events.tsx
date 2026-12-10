@@ -120,7 +120,7 @@ export function ManageEventsPage() {
             {showForm && (
                 <form
                     onSubmit={handleCreate}
-                    className="grid gap-4 rounded-2xl border border-[#EFEFF7] bg-white p-6 shadow-[0_8px_24px_rgba(37,43,97,0.05)] sm:grid-cols-2"
+                    className="vx-scale-in grid gap-4 rounded-2xl border border-[#EFEFF7] bg-white p-6 shadow-[0_8px_24px_rgba(37,43,97,0.05)] sm:grid-cols-2"
                 >
                     <div className="sm:col-span-2">
                         <label className="mb-1.5 block text-xs font-bold text-[#3B3F6B]">Event Title</label>
@@ -218,7 +218,7 @@ export function ManageEventsPage() {
             )}
 
             {viewMode === "GRID" ? (
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="vx-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {events.map((ev) => (
                         <EventCard
                             key={ev.id}

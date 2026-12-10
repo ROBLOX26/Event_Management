@@ -68,7 +68,7 @@ export function HomePage() {
                         </form>
                     </div>
 
-                    <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-5">
+                    <div className="vx-stagger grid gap-3.5 sm:grid-cols-2 lg:col-span-5">
                         <HighlightTile
                             icon={<QrCode className="h-5 w-5 text-[#E255F2]" />}
                             title="Digital QR Passes"
@@ -105,7 +105,7 @@ export function HomePage() {
                             View all events
                         </Link>
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="vx-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {categories.map((cat) => (
                             <Link
                                 key={cat.id}
@@ -139,7 +139,7 @@ export function HomePage() {
                         Browse All
                     </Link>
                 </div>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="vx-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     {displayEvents.map((ev) => (
                         <EventCard key={ev.id} event={ev} to={`/explore/${ev.id}`} />
                     ))}

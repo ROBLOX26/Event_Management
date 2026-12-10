@@ -258,13 +258,13 @@ export function EventsPage() {
                     </p>
                 </div>
             ) : viewMode === "GRID" ? (
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="vx-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {pagedEvents.map((ev) => (
                         <EventCard key={ev.id} event={ev} to={user ? `/events/${ev.id}` : `/explore/${ev.id}`} />
                     ))}
                 </div>
             ) : (
-                <div className="space-y-3">
+                <div className="vx-stagger space-y-3">
                     {pagedEvents.map((ev) => {
                         const sold = Math.max(0, ev.totalSeats - ev.availableSeats);
                         const soldPercent =

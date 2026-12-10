@@ -96,7 +96,7 @@ export function EventDetailPage() {
 
             <div className="grid gap-6 lg:grid-cols-3">
                 <div className="space-y-5 lg:col-span-2">
-                    <div className="space-y-5 rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)]">
+                    <div className="space-y-5 rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)] vx-scale-in">
                         <div className="relative h-56 w-full overflow-hidden rounded-2xl bg-[#F3F1FA]">
                             <EventArtwork category={event.category} seed={event.id} />
                             <div className="absolute inset-x-4 top-4 flex items-center justify-between">
@@ -235,7 +235,7 @@ export function EventDetailPage() {
                         </div>
                         <div className="h-2 overflow-hidden rounded-full bg-[#EFEFF8]">
                             <div
-                                className="h-full rounded-full bg-gradient-to-r from-[#EA47C8] to-[#B76AF8]"
+                                className="vx-progress-fill h-full rounded-full bg-gradient-to-r from-[#EA47C8] to-[#B76AF8]"
                                 style={{ width: `${soldPercent}%` }}
                             />
                         </div>

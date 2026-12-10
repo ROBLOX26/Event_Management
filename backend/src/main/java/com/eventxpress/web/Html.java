@@ -135,8 +135,17 @@ public final class Html {
         out.println(".ev-loc{font-size:11.5px;color:var(--text-muted)}");
         out.println(".ev-foot{margin-top:12px;padding-top:10px;border-top:1px solid #F3F2FA}");
         out.println(".ev-bar-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}");
-        out.println(".ev-track{flex:1;height:6px;border-radius:999px;background:#F0EFF8;overflow:hidden}.ev-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#EA54F4,#C056F7)}");
+        out.println(".ev-track{flex:1;height:6px;border-radius:999px;background:#F0EFF8;overflow:hidden}.ev-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#EA54F4,#C056F7);transform-origin:left center;animation:vxGrow .75s cubic-bezier(.22,1,.36,1) both}");
         out.println(".ev-price{font-size:15px;font-weight:800;color:var(--accent-pink)}");
+        out.println("@keyframes vxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}");
+        out.println("@keyframes vxPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(226,85,242,.55)}50%{transform:scale(1.15);box-shadow:0 0 0 5px rgba(226,85,242,0)}}");
+        out.println("@keyframes vxGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}");
+        out.println(".vx-content,.card{animation:vxUp .38s cubic-bezier(.22,1,.36,1) both}");
+        out.println(".ev-card{animation:vxUp .42s cubic-bezier(.22,1,.36,1) both}");
+        out.println(".ev-card:nth-child(2){animation-delay:.05s}.ev-card:nth-child(3){animation-delay:.1s}.ev-card:nth-child(4){animation-delay:.15s}.ev-card:nth-child(5){animation-delay:.2s}");
+        out.println(".ev-dot,.vx-navy-dot{animation:vxPulse 2s ease-in-out infinite}");
+        out.println("button:active,.btn:active{transform:scale(.97)}");
+        out.println("tbody tr{transition:background .18s ease}tbody tr:hover{background:#FAF8FF}");
         out.println("@media(max-width:1120px){.vx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-sidebar{width:180px}}");
         out.println("@media(max-width:768px){.vx-shell{flex-direction:column}.vx-sidebar{width:100%}.vx-grid,.vx-grid.list{grid-template-columns:1fr}.vx-grid.list .ev-card{flex-direction:column;align-items:stretch}.vx-grid.list .ev-media,.vx-grid.list .ev-foot{width:100%}}");
         out.println("</style></head><body>");

@@ -2,8 +2,10 @@ package com.eventxpress.staff.ui;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.eventxpress.staff.R;
 import com.eventxpress.staff.databinding.ItemEventCardBinding;
 import com.eventxpress.staff.network.ApiModels.EventDto;
 import com.eventxpress.staff.util.QrUtils;
@@ -54,6 +56,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.VH> {
         holder.binding.tvPercent.setText(pct + "%");
         holder.binding.tvPrice.setText(QrUtils.formatMoney(ev.ticketPrice));
         holder.itemView.setOnClickListener(v -> listener.onEventClick(ev));
+        holder.itemView.startAnimation(
+                AnimationUtils.loadAnimation(holder.itemView.getContext(), R.anim.fade_slide_up));
     }
 
     @Override

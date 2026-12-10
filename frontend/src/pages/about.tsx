@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 export function AboutPage() {
     return (
         <div className="space-y-8">
-            <section className="rounded-3xl border border-[#ECEAF6] bg-gradient-to-r from-[#F7F1FE] via-white to-[#F3F2FC] p-7 sm:p-10">
-                <span className="inline-block rounded-full bg-[#FBE9FD] px-3.5 py-1 text-xs font-bold text-[#E255F2]">
+            <section className="vx-scale-in rounded-3xl border border-[#ECEAF6] bg-gradient-to-r from-[#F7F1FE] via-white to-[#F3F2FC] p-7 sm:p-10">
+                <span className="vx-float inline-block rounded-full bg-[#FBE9FD] px-3.5 py-1 text-xs font-bold text-[#E255F2]">
                     About EventXpress
                 </span>
                 <h1 className="mt-3 text-3xl font-extrabold text-[#1B1B3A]">Plan. Manage. Celebrate.</h1>
@@ -16,7 +16,7 @@ export function AboutPage() {
                 </p>
             </section>
 
-            <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <section className="vx-stagger grid gap-5 md:grid-cols-2 lg:grid-cols-4">
                 <FeatureCard
                     icon={<Lock className="h-5 w-5 text-[#E255F2]" />}
                     title="ACID Seat Locking"
@@ -62,7 +62,7 @@ export function AboutPage() {
 
 function FeatureCard({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
     return (
-        <div className="rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_4px_18px_rgba(38,43,92,0.04)]">
+        <div className="rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_4px_18px_rgba(38,43,92,0.04)] transition duration-300 hover:-translate-y-1.5 hover:border-[#E255F2]/40 hover:shadow-[0_14px_30px_rgba(226,85,242,0.12)]">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F0FF]">{icon}</div>
             <h2 className="mt-3 text-base font-bold text-[#1B1B3A]">{title}</h2>
             <p className="mt-1.5 text-xs leading-relaxed text-[#4E5273]">{body}</p>

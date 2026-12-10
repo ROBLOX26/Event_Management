@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
     private void switchTo(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
+                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
                 .replace(R.id.fragmentContainer, fragment)
                 .commit();
     }

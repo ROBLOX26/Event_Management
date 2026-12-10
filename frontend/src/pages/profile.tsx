@@ -36,10 +36,10 @@ export function ProfilePage() {
     };
 
     return (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="vx-stagger grid gap-6 md:grid-cols-2">
             <form
                 onSubmit={saveProfile}
-                className="space-y-4 rounded-2xl border border-[#EFEFF7] bg-white p-6 shadow-[0_6px_22px_rgba(37,43,97,0.04)]"
+                className="space-y-4 rounded-2xl border border-[#EFEFF7] bg-white p-6 shadow-[0_6px_22px_rgba(37,43,97,0.04)] transition duration-200 hover:shadow-[0_12px_28px_rgba(38,43,92,0.08)]"
             >
                 <h2 className="text-base font-extrabold text-[#1C214C]">Profile Details</h2>
                 <div>

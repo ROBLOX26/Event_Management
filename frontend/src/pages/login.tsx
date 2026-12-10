@@ -36,9 +36,9 @@ export function LoginPage() {
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-[#F3F1FA] px-4 py-8">
-            <div className="w-full max-w-md rounded-3xl border border-white bg-white p-8 shadow-[0_20px_60px_rgba(37,43,97,0.08)]">
+            <div className="vx-scale-in w-full max-w-md rounded-3xl border border-white bg-white p-8 shadow-[0_20px_60px_rgba(37,43,97,0.08)]">
                 <div className="mb-6">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EA47C8] to-[#9333EA] text-white shadow-md shadow-pink-500/25">
+                    <div className="vx-float inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EA47C8] to-[#9333EA] text-white shadow-md shadow-pink-500/25">
                         <Sparkles className="h-5 w-5" />
                     </div>
                     <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1C214C]">

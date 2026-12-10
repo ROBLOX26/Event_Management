@@ -63,7 +63,7 @@ export function ManageCategoriesPage() {
             </div>
 
             {showForm && (
-                <form onSubmit={handleCreate} className="grid gap-4 rounded-2xl border border-[#ECEAF6] bg-white p-5 sm:grid-cols-2">
+                <form onSubmit={handleCreate} className="vx-scale-in grid gap-4 rounded-2xl border border-[#ECEAF6] bg-white p-5 sm:grid-cols-2">
                     <div>
                         <label className="mb-1 block text-xs font-bold text-[#4E5273]">Code</label>
                         <input
@@ -108,9 +108,9 @@ export function ManageCategoriesPage() {
                 </form>
             )}
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="vx-stagger grid gap-4 md:grid-cols-2">
                 {categories.map((c) => (
-                    <div key={c.id} className="flex items-start justify-between gap-4 rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_4px_18px_rgba(38,43,92,0.04)]">
+                    <div key={c.id} className="flex items-start justify-between gap-4 rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_4px_18px_rgba(38,43,92,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#E255F2]/40 hover:shadow-[0_12px_26px_rgba(226,85,242,0.10)]">
                         <div>
                             <div className="flex items-center gap-2">
                                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FBE9FD] px-2.5 py-0.5 text-[11px] font-bold text-[#CD3CE0]">

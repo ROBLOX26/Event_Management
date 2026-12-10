@@ -1,10 +1,11 @@
 import { Menu, Sparkles, X } from "lucide-react";
 import { useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@/providers/auth-provider";
 
 export function PublicLayout() {
     const { user } = useAuth();
+    const location = useLocation();
     const [open, setOpen] = useState(false);
 
     const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -89,7 +90,9 @@ export function PublicLayout() {
                     )}
 
                     <main className="bg-[#FCFCFF] px-5 py-7 sm:px-8">
-                        <Outlet />
+                        <div key={location.pathname} className="vx-page-enter">
+                            <Outlet />
+                        </div>
                     </main>
 
                     <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2F1FA] bg-white px-5 py-4 text-xs text-[#8A8FA8] sm:px-8">

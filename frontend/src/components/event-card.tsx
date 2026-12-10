@@ -17,8 +17,31 @@ const CATEGORY_LABELS: Record<string, string> = {
     HACKATHON: "Hackathon",
 };
 
+const CATEGORY_COLORS: Record<string, { pill: string; bar: string; price: string }> = {
+    CONFERENCE: {
+        pill: "bg-sky-50 text-sky-700",
+        bar: "from-sky-500 to-indigo-500",
+        price: "text-sky-600",
+    },
+    WORKSHOP: {
+        pill: "bg-emerald-50 text-emerald-700",
+        bar: "from-emerald-500 to-teal-400",
+        price: "text-emerald-600",
+    },
+    CONCERT: {
+        pill: "bg-rose-50 text-rose-700",
+        bar: "from-rose-500 to-pink-500",
+        price: "text-rose-600",
+    },
+    HACKATHON: {
+        pill: "bg-amber-50 text-amber-700",
+        bar: "from-amber-500 to-orange-500",
+        price: "text-amber-600",
+    },
+};
+
 const STATUS_META: Record<string, { label: string; dot: string; text: string }> = {
-    PUBLISHED: { label: "Active", dot: "bg-[#EA47C8]", text: "text-[#1C214C]" },
+    PUBLISHED: { label: "Active", dot: "bg-emerald-500", text: "text-[#1C214C]" },
     DRAFT: { label: "Draft", dot: "bg-amber-400", text: "text-amber-800" },
     CANCELLED: { label: "Cancelled", dot: "bg-rose-500", text: "text-rose-700" },
     COMPLETED: { label: "Past", dot: "bg-slate-400", text: "text-slate-600" },
@@ -43,19 +66,28 @@ export function EventCard({ event, actionSlot, to }: EventCardProps) {
     const soldPercent = event.totalSeats > 0 ? Math.min(100, Math.round((sold / event.totalSeats) * 100)) : 0;
     const statusMeta = STATUS_META[event.status] ?? STATUS_META.PUBLISHED;
     const categoryLabel = CATEGORY_LABELS[event.category] ?? event.formatName;
+    const palette = CATEGORY_COLORS[event.category] ?? {
+        pill: "bg-[#FBE9FD] text-[#CD3CE0]",
+        bar: "from-[#EA47C8] to-[#B76AF8]",
+        price: "text-[#EA47C8]",
+    };
     const targetUrl = to ?? `/events/${event.id}`;
 
     const content = (
-        <div className="group flex h-full flex-col justify-between rounded-2xl border border-[#EFEFF7] bg-white p-3.5 shadow-[0_6px_22px_rgba(37,43,97,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#E5C9EE] hover:shadow-[0_14px_32px_rgba(234,71,200,0.11)]">
+        <div className="group flex h-full flex-col justify-between rounded-2xl border border-[#EFEFF7] bg-white p-3.5 shadow-[0_6px_22px_rgba(37,43,97,0.04)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#DCD6F7] hover:shadow-[0_16px_34px_rgba(38,43,92,0.12)] active:scale-[0.99]">
             <div>
                 <div className="relative h-40 w-full overflow-hidden rounded-xl bg-[#F3F1FA]">
-                    <EventArtwork category={event.category} seed={event.id} className="h-full w-full transition duration-300 group-hover:scale-105" />
+                    <EventArtwork
+                        category={event.category}
+                        seed={event.id}
+                        className="h-full w-full transition duration-500 ease-out group-hover:scale-105"
+                    />
                     <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#3B3F6B] shadow-sm backdrop-blur-sm">
+                        <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm backdrop-blur-sm ${palette.pill}`}>
                             {categoryLabel}
                         </span>
                         <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold shadow-sm backdrop-blur-sm ${statusMeta.text}`}>
-                            <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot}`} />
+                            <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot} ${event.status === "PUBLISHED" ? "vx-dot-pulse" : ""}`} />
                             {statusMeta.label}
                         </span>
                     </div>
@@ -65,7 +97,7 @@ export function EventCard({ event, actionSlot, to }: EventCardProps) {
                     <div className="text-[11px] font-medium text-[#8B8FA8]">
                         {formatVentixeDate(event.startTime)}
                     </div>
-                    <h3 className="mt-1 line-clamp-1 text-[15px] font-bold text-[#1C214C] transition group-hover:text-[#D938B8]">
+                    <h3 className="mt-1 line-clamp-1 text-[15px] font-bold text-[#1C214C] transition group-hover:text-[#6D28D9]">
                         {event.title}
                     </h3>
                     <div className="mt-1 flex items-center gap-1 text-xs text-[#8B8FA8]">
@@ -82,7 +114,7 @@ export function EventCard({ event, actionSlot, to }: EventCardProps) {
                     <div className="flex flex-1 items-center gap-2">
                         <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#EFEFF8]">
                             <div
-                                className="h-full rounded-full bg-gradient-to-r from-[#EA47C8] to-[#B76AF8] transition-all"
+                                className={`vx-progress-fill h-full rounded-full bg-gradient-to-r ${palette.bar}`}
                                 style={{ width: `${soldPercent}%` }}
                             />
                         </div>
@@ -90,7 +122,7 @@ export function EventCard({ event, actionSlot, to }: EventCardProps) {
                             {soldPercent}%
                         </span>
                     </div>
-                    <div className="text-base font-extrabold tracking-tight text-[#EA47C8]">
+                    <div className={`text-base font-extrabold tracking-tight ${palette.price}`}>
                         {formatMoney(event.ticketPrice)}
                     </div>
                 </div>

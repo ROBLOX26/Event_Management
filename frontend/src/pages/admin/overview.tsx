@@ -1,7 +1,8 @@
-import { CalendarCheck2, IndianRupee, Ticket, Users } from "lucide-react";
+import { ArrowUpRight, CalendarCheck2, IndianRupee, Sparkles, Ticket, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { AnimatedNumber } from "@/components/animated-number";
 import { EventCard } from "@/components/event-card";
 import { api } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
@@ -26,37 +27,75 @@ export function AdminOverviewPage() {
 
     return (
         <div className="space-y-6">
-            {/* KPI Cards */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Animated Executive Command Banner */}
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1B1B3A] via-[#262B5C] to-[#7E22CE] p-6 text-white shadow-[0_18px_45px_rgba(38,43,92,0.22)]">
+                <div className="vx-orb pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#E255F2]/30 blur-2xl" />
+                <div className="relative flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#F9A8D4]">
+                            <Sparkles className="vx-float h-3.5 w-3.5" />
+                            Organizer &amp; Admin Command Center
+                        </span>
+                        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight">
+                            Live Platform Revenue &amp; Attendance
+                        </h2>
+                        <p className="mt-1 text-xs text-indigo-100/80">
+                            Real-time ticket volume, payment channel distribution, and venue occupancy.
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2.5">
+                        <Link
+                            to="/admin/events"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#EA47C8] to-[#D946EF] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-pink-500/25 transition hover:-translate-y-0.5"
+                        >
+                            <span>Manage Events</span>
+                            <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                        <Link
+                            to="/admin/reports"
+                            className="rounded-full bg-white/15 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                        >
+                            Reports &amp; CSV
+                        </Link>
+                    </div>
+                </div>
+            </div>
+
+            {/* Animated KPI Cards */}
+            <div className="vx-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <KpiCard
                     label="Total Revenue"
-                    value={formatMoney(data.totalRevenue)}
+                    value={<AnimatedNumber value={data.totalRevenue} formatter={(n) => formatMoney(Math.round(n))} />}
                     icon={<IndianRupee className="h-5 w-5 text-[#EA47C8]" />}
                     iconBg="bg-[#FDF2FA]"
                 />
                 <KpiCard
                     label="Confirmed Seats"
-                    value={String(data.confirmedSeats)}
+                    value={<AnimatedNumber value={data.confirmedSeats} />}
                     icon={<Ticket className="h-5 w-5 text-[#7C3AED]" />}
                     iconBg="bg-[#F5F3FF]"
                 />
                 <KpiCard
                     label="Published Events"
-                    value={`${data.publishedEvents} / ${data.totalEvents}`}
+                    value={
+                        <>
+                            <AnimatedNumber value={data.publishedEvents} /> / {data.totalEvents}
+                        </>
+                    }
                     icon={<CalendarCheck2 className="h-5 w-5 text-[#252B61]" />}
                     iconBg="bg-[#EEF0FA]"
                 />
                 <KpiCard
                     label="Registered Users"
-                    value={String(data.totalUsers)}
+                    value={<AnimatedNumber value={data.totalUsers} />}
                     icon={<Users className="h-5 w-5 text-[#EC4899]" />}
                     iconBg="bg-[#FCE7F3]"
                 />
             </div>
 
             {/* Charts */}
-            <div className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)]">
+            <div className="vx-stagger grid gap-6 lg:grid-cols-2">
+                <div className="rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)] transition hover:shadow-[0_12px_28px_rgba(38,43,92,0.08)]">
                     <div className="mb-4 flex items-center justify-between">
                         <div>
                             <h2 className="text-base font-bold text-[#1C214C]">Revenue by Payment Channel</h2>
@@ -87,7 +126,7 @@ export function AdminOverviewPage() {
                                     }}
                                     formatter={(v) => formatMoney(Number(v))}
                                 />
-                                <Bar dataKey="revenue" radius={[10, 10, 4, 4]}>
+                                <Bar dataKey="revenue" radius={[10, 10, 4, 4]} animationDuration={800}>
                                     {channelData.map((_, idx) => (
                                         <Cell key={idx} fill={CHANNEL_COLORS[idx % CHANNEL_COLORS.length]} />
                                     ))}
@@ -97,7 +136,7 @@ export function AdminOverviewPage() {
                     </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)]">
+                <div className="rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)] transition hover:shadow-[0_12px_28px_rgba(38,43,92,0.08)]">
                     <div className="mb-4 flex items-center justify-between">
                         <div>
                             <h2 className="text-base font-bold text-[#1C214C]">Seats Sold by Category</h2>
@@ -127,7 +166,7 @@ export function AdminOverviewPage() {
                                         fontSize: "12px",
                                     }}
                                 />
-                                <Bar dataKey="seats" radius={[10, 10, 4, 4]}>
+                                <Bar dataKey="seats" radius={[10, 10, 4, 4]} animationDuration={800}>
                                     {categoryData.map((_, idx) => (
                                         <Cell key={idx} fill={CATEGORY_COLORS[idx % CATEGORY_COLORS.length]} />
                                     ))}
@@ -153,7 +192,7 @@ export function AdminOverviewPage() {
                             Manage Events
                         </Link>
                     </div>
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="vx-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                         {data.topEvents.slice(0, 4).map((ev) => (
                             <EventCard key={ev.id} event={ev} />
                         ))}
@@ -171,12 +210,12 @@ function KpiCard({
     iconBg,
 }: {
     label: string;
-    value: string;
+    value: React.ReactNode;
     icon: React.ReactNode;
     iconBg: string;
 }) {
     return (
-        <div className="flex items-center justify-between rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)]">
+        <div className="flex items-center justify-between rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(234,71,200,0.10)]">
             <div>
                 <div className="text-xs font-semibold text-[#8B8FA8]">{label}</div>
                 <div className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#1C214C]">{value}</div>

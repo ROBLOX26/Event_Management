@@ -57,11 +57,11 @@ export function BookingsPage() {
                     <p className="mt-1 text-xs text-[#8B8FA8]">Explore upcoming events to reserve your first pass.</p>
                 </div>
             ) : (
-                <div className="space-y-3.5">
+                <div className="vx-stagger space-y-3.5">
                     {bookings.map((b) => (
                         <div
                             key={b.id}
-                            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)]"
+                            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#EFEFF7] bg-white p-5 shadow-[0_6px_22px_rgba(37,43,97,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#E5C9EE] hover:shadow-[0_12px_28px_rgba(226,85,242,0.10)]"
                         >
                             <div>
                                 <div className="flex flex-wrap items-center gap-2">

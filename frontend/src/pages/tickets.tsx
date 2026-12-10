@@ -49,11 +49,11 @@ export function TicketsPage() {
                     </Link>
                 </div>
             ) : (
-                <div className="grid gap-5 lg:grid-cols-2">
+                <div className="vx-stagger grid gap-5 lg:grid-cols-2">
                     {tickets.map((t) => (
                         <div
                             key={t.id}
-                            className="flex flex-col justify-between gap-5 rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_6px_22px_rgba(38,43,92,0.05)] sm:flex-row sm:items-center"
+                            className="flex flex-col justify-between gap-5 rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_6px_22px_rgba(38,43,92,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#E5C9EE] hover:shadow-[0_14px_30px_rgba(226,85,242,0.12)] sm:flex-row sm:items-center"
                         >
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">

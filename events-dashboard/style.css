@@ -75,6 +75,7 @@ a {
     display: flex;
     gap: 20px;
     min-height: calc(100vh - 36px);
+    animation: vxCardFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ==========================================================================
@@ -210,6 +211,12 @@ a {
     width: 96px;
     height: 70px;
     margin: 0 auto 8px;
+    animation: vxFloatArt 4s ease-in-out infinite;
+}
+
+@keyframes vxFloatArt {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
 }
 
 .promo-card__art svg {
@@ -639,8 +646,45 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    animation: vxCardFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     cursor: pointer;
+}
+
+.event-card:nth-child(1) { animation-delay: 0.03s; }
+.event-card:nth-child(2) { animation-delay: 0.07s; }
+.event-card:nth-child(3) { animation-delay: 0.11s; }
+.event-card:nth-child(4) { animation-delay: 0.15s; }
+.event-card:nth-child(5) { animation-delay: 0.19s; }
+.event-card:nth-child(6) { animation-delay: 0.23s; }
+.event-card:nth-child(7) { animation-delay: 0.27s; }
+.event-card:nth-child(8) { animation-delay: 0.31s; }
+
+@keyframes vxCardFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes vxDotPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(226, 85, 242, 0.55);
+    }
+    50% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 5px rgba(226, 85, 242, 0);
+    }
+}
+
+@keyframes vxBarGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
 }
 
 .event-card:hover {
@@ -703,6 +747,7 @@ a {
     height: 6px;
     border-radius: 50%;
     background: var(--accent-pink);
+    animation: vxDotPulse 2s ease-in-out infinite;
 }
 
 .status-dot--draft {
@@ -783,6 +828,8 @@ a {
     height: 100%;
     border-radius: var(--radius-pill);
     background: linear-gradient(90deg, #EA54F4, #C056F7);
+    transform-origin: left center;
+    animation: vxBarGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .progress-pct {

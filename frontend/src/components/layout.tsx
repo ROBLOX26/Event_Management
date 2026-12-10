@@ -64,10 +64,10 @@ export function AppLayout() {
     const meta = useMemo(() => getHeaderMeta(location.pathname), [location.pathname]);
 
     const navItemClass = ({ isActive }: { isActive: boolean }) =>
-        `group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition-all ${
+        `group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition-all duration-200 ${
             isActive
-                ? "bg-white/85 text-[#EA47C8] shadow-[0_4px_14px_rgba(234,71,200,0.08)]"
-                : "text-[#4D5275] hover:bg-white/60 hover:text-[#1C214C]"
+                ? "bg-white/90 text-[#EA47C8] shadow-[0_4px_14px_rgba(234,71,200,0.09)]"
+                : "text-[#4D5275] hover:translate-x-0.5 hover:bg-white/65 hover:text-[#1C214C]"
         }`;
 
     const roleLabel =
@@ -292,7 +292,7 @@ export function AppLayout() {
             {/* Bottom Promo Card + Sign Out (matching Ventixe screenshot) */}
             <div className="mt-6 space-y-3">
                 <div className="rounded-2xl bg-white p-4 text-center shadow-[0_8px_24px_rgba(37,43,97,0.05)]">
-                    <div className="mx-auto mb-2.5 flex h-16 w-20 items-center justify-center rounded-xl bg-gradient-to-br from-[#FDF2F8] to-[#EDE9FE]">
+                    <div className="vx-float mx-auto mb-2.5 flex h-16 w-20 items-center justify-center rounded-xl bg-gradient-to-br from-[#FDF2F8] to-[#EDE9FE]">
                         <svg viewBox="0 0 80 64" className="h-14 w-16" aria-hidden="true">
                             <rect x="20" y="8" width="40" height="48" rx="8" fill="#1C214C" />
                             <rect x="23" y="12" width="34" height="40" rx="5" fill="#F472B6" opacity="0.9" />
@@ -380,10 +380,10 @@ export function AppLayout() {
                             <Link
                                 to="/notifications"
                                 title="Inbox & Notifications"
-                                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#252B61] text-white transition hover:bg-[#1C214C]"
+                                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#252B61] text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1C214C]"
                             >
                                 <Bell className="h-4 w-4" />
-                                <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#EA47C8] ring-2 ring-[#252B61]" />
+                                <span className="vx-dot-pulse absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#EA47C8] ring-2 ring-[#252B61]" />
                             </Link>
 
                             <Link
@@ -415,7 +415,9 @@ export function AppLayout() {
 
                     {/* Page Content */}
                     <main className="flex-1 bg-[#FCFCFF] px-5 py-6 sm:px-7">
-                        <Outlet />
+                        <div key={location.pathname} className="vx-page-enter">
+                            <Outlet />
+                        </div>
                     </main>
 
                     {/* Clean Ventixe-style Footer */}

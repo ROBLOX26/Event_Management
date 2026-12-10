@@ -30,11 +30,11 @@ export function NotificationsPage() {
                 </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="vx-stagger space-y-3">
                 {items.map((n) => (
                     <div
                         key={n.id}
-                        className={`flex items-start justify-between gap-4 rounded-2xl border p-4 shadow-[0_4px_16px_rgba(37,43,97,0.03)] ${
+                        className={`flex items-start justify-between gap-4 rounded-2xl border p-4 shadow-[0_4px_16px_rgba(37,43,97,0.03)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(38,43,92,0.08)] ${
                             n.readFlag
                                 ? "border-[#EFEFF7] bg-white"
                                 : "border-[#F1D5F4] bg-[#FDF7FE]"
@@ -43,7 +43,7 @@ export function NotificationsPage() {
                         <div className="flex items-start gap-3">
                             <div
                                 className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                                    n.readFlag ? "bg-[#F3F2FA] text-[#6E7292]" : "bg-[#EA47C8] text-white"
+                                    n.readFlag ? "bg-[#F3F2FA] text-[#6E7292]" : "vx-dot-pulse bg-[#EA47C8] text-white"
                                 }`}
                             >
                                 <Bell className="h-4 w-4" />

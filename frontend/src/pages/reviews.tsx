@@ -36,12 +36,12 @@ export function ReviewsPage() {
                     <p className="mt-1 text-xs text-[#8A8FA8]">Share your feedback on an event details page.</p>
                 </div>
             ) : (
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="vx-stagger grid gap-4 md:grid-cols-2">
                     {reviews.map((r) => (
                         <Link
                             key={r.id}
                             to={`/events/${r.eventId}`}
-                            className="rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_4px_18px_rgba(38,43,92,0.04)] transition hover:border-[#E255F2]"
+                            className="rounded-2xl border border-[#ECEAF6] bg-white p-5 shadow-[0_4px_18px_rgba(38,43,92,0.04)] transition duration-200 hover:-translate-y-1 hover:border-[#E255F2] hover:shadow-[0_12px_26px_rgba(226,85,242,0.12)]"
                         >
                             <div className="flex items-center justify-between gap-2">
                                 <h2 className="text-sm font-bold text-[#1B1B3A]">{r.eventTitle}</h2>

@@ -30,8 +30,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 {toasts.map((t) => (
                     <div
                         key={t.id}
-                        className={`rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg ${
-                            t.type === "error" ? "bg-rose-600" : "bg-emerald-600"
+                        className={`vx-toast-in rounded-2xl px-4 py-3 text-xs font-bold text-white shadow-xl ${
+                            t.type === "error"
+                                ? "bg-rose-600 shadow-rose-500/25"
+                                : "bg-[#262B5C] shadow-indigo-900/25"
                         }`}
                     >
                         {t.message}

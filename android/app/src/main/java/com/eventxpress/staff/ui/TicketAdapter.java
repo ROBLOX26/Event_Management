@@ -4,8 +4,10 @@ import android.graphics.Bitmap;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.eventxpress.staff.R;
 import com.eventxpress.staff.databinding.ItemTicketCardBinding;
 import com.eventxpress.staff.network.ApiModels.TicketDto;
 import com.eventxpress.staff.util.QrUtils;
@@ -57,6 +59,8 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.VH> {
         boolean canCancel = "VALID".equalsIgnoreCase(t.status);
         holder.binding.btnCancelBooking.setVisibility(canCancel ? View.VISIBLE : View.GONE);
         holder.binding.btnCancelBooking.setOnClickListener(v -> cancelListener.onCancelBooking(t));
+        holder.itemView.startAnimation(
+                AnimationUtils.loadAnimation(holder.itemView.getContext(), R.anim.fade_slide_up));
     }
 
     @Override

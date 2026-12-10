@@ -25,7 +25,7 @@ export function ManagePaymentsPage() {
                 </div>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-[#ECEAF6] bg-white shadow-[0_6px_22px_rgba(38,43,92,0.04)]">
+            <div className="vx-scale-in overflow-x-auto rounded-2xl border border-[#ECEAF6] bg-white shadow-[0_6px_22px_rgba(38,43,92,0.04)]">
                 <table className="w-full text-left text-sm">
                     <thead className="border-b border-[#F2F1FA] bg-[#F8F7FC] text-xs font-bold text-[#4E5273]">
                         <tr>

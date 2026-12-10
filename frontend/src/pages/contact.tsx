@@ -25,8 +25,8 @@ export function ContactPage() {
     };
 
     return (
-        <div className="grid gap-6 lg:grid-cols-5">
-            <div className="space-y-4 rounded-2xl border border-[#ECEAF6] bg-gradient-to-br from-[#F7F1FE] to-white p-6 lg:col-span-2">
+        <div className="vx-stagger grid gap-6 lg:grid-cols-5">
+            <div className="space-y-4 rounded-2xl border border-[#ECEAF6] bg-gradient-to-br from-[#F7F1FE] to-white p-6 transition duration-300 hover:-translate-y-0.5 lg:col-span-2">
                 <span className="inline-block rounded-full bg-[#FBE9FD] px-3 py-1 text-[11px] font-bold text-[#E255F2]">
                     Contact Support
                 </span>
