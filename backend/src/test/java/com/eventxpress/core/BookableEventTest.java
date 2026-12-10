@@ -97,7 +97,6 @@ class BookableEventTest {
                         if (aToB) a.transferCapacityTo(b, 1);
                         else b.transferCapacityTo(a, 1);
                     } catch (EventXpressException ignored) {
-                        // Acceptable when capacity hits 0 or max; total must stay conserved.
                     }
                 }
                 return null;
