@@ -4,7 +4,7 @@
 
 A full-stack online event management and ticketing platform written in Java. Attendees can discover conferences, hands-on workshops, concerts, and hackathons, reserve seats with format-specific pricing and group discounts, pay via sandbox channels, generate scannable QR digital tickets, submit event reviews, and view analytics; organizers and admins get a management console and a native Java Android app to create events, manage categories & payments, export CSV reports, and scan QR passes at venue entry. The backend is Java 17 + Spring Boot with pessimistic seat-locking transactions, a Ventixe-styled Servlet Portal built on raw JDBC, a React + TypeScript website, an HTML5/CSS3/JS dashboard (`events-dashboard/`), and a Java Android mobile application (`android/`).
 
-> **For evaluators:** [RUBRIC.md](RUBRIC.md) maps every marking criterion from the *Java Programming — Project Submission Guidelines* (OOP, exceptions, collections, multithreading, JDBC, Servlets) to the exact classes that implement it.
+> **For evaluators:** [RUBRIC.md](RUBRIC.md) maps   every marking criterion from the *Java Programming — Project Submission Guidelines* (OOP, exceptions, collections, multithreading, JDBC, Servlets) to the exact classes that implement it.
 
 ## Contents
 
