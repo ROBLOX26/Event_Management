@@ -29,8 +29,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Boots the real Spring Boot server on H2 ({@code dev} profile) and tests JDBC DAOs,
- * worker-thread reports, batch audit logging, the Servlet Portal, and the REST API.
- */
+ * worker-thread reports, batch audit logging, the Servlet Portal, and the REST API. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("dev")
 class ServletPortalIntegrationTest {
