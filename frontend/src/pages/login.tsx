@@ -1,6 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ApiError } from "@/lib/api";
 import { useAuth } from "@/providers/auth-provider";
 import { useToast } from "@/providers/toast-provider";
@@ -21,7 +22,7 @@ export function LoginPage() {
         try {
             const user = await login(email, password);
             showToast(`Welcome back, ${user.fullName}`);
-            navigate(user.role === "ADMIN" || user.role === "ORGANIZER" ? "/admin" : "/events");
+            navigate(user.role === "ADMIN" || user.role === "ORGANIZER" ? "/admin" : "/dashboard");
         } catch (err) {
             setError(err instanceof ApiError ? err.message : "Could not sign in.");
         } finally {
@@ -35,14 +36,17 @@ export function LoginPage() {
     };
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-[#F3F1FA] px-4 py-8">
-            <div className="vx-scale-in w-full max-w-md rounded-3xl border border-white bg-white p-8 shadow-[0_20px_60px_rgba(37,43,97,0.08)]">
+        <div className="ex-canvas-mesh relative flex min-h-screen items-center justify-center px-4 py-8">
+            <div className="absolute right-5 top-5">
+                <ThemeToggle />
+            </div>
+            <div className="vx-scale-in ex-glass w-full max-w-md rounded-3xl p-8 shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
                 <div className="mb-6">
-                    <div className="vx-float inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EA47C8] to-[#9333EA] text-white shadow-md shadow-pink-500/25">
+                    <div className="vx-float inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 via-teal-400 to-violet-500 text-slate-950 shadow-md shadow-cyan-500/25">
                         <Sparkles className="h-5 w-5" />
                     </div>
                     <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1C214C]">
-                        Sign in to Event<span className="text-[#EA47C8]">X</span>press
+                        Sign in to Event<span className="text-cyan-400">X</span>press
                     </h1>
                     <p className="mt-1 text-xs font-medium text-[#8B8FA8]">
                         Manage events, reserve passes, and track live check-ins.
@@ -78,7 +82,7 @@ export function LoginPage() {
                     </div>
                     <button
                         disabled={submitting}
-                        className="w-full rounded-full bg-gradient-to-r from-[#EA47C8] to-[#D946EF] py-3 text-xs font-bold text-white shadow-md shadow-pink-500/20 transition hover:opacity-95 disabled:opacity-50"
+                        className="ex-preserve w-full rounded-full bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 py-3 text-xs font-bold text-slate-950 shadow-md shadow-cyan-500/25 transition hover:opacity-95 disabled:opacity-50"
                     >
                         {submitting ? "Signing in..." : "Sign in"}
                     </button>
@@ -113,7 +117,7 @@ export function LoginPage() {
 
                 <p className="mt-5 text-center text-xs font-medium text-[#6E7292]">
                     New to EventXpress?{" "}
-                    <Link to="/register" className="font-bold text-[#EA47C8] hover:underline">
+                    <Link to="/register" className="font-bold text-cyan-400 hover:underline">
                         Create an account
                     </Link>
                 </p>

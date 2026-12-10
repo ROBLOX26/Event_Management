@@ -23,6 +23,7 @@ import { RegisterPage } from "@/pages/register";
 import { ReviewsPage } from "@/pages/reviews";
 import { TicketsPage } from "@/pages/tickets";
 import { AuthProvider, useAuth } from "@/providers/auth-provider";
+import { ThemeProvider } from "@/providers/theme-provider";
 import { ToastProvider } from "@/providers/toast-provider";
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -42,9 +43,10 @@ function StaffOnly({ children }: { children: React.ReactNode }) {
 
 export function App() {
     return (
-        <ToastProvider>
-            <AuthProvider>
-                <BrowserRouter>
+        <ThemeProvider>
+            <ToastProvider>
+                <AuthProvider>
+                    <BrowserRouter>
                     <Routes>
                         {/* Public Website Routes */}
                         <Route element={<PublicLayout />}>
@@ -89,6 +91,7 @@ export function App() {
                 </BrowserRouter>
             </AuthProvider>
         </ToastProvider>
+        </ThemeProvider>
     );
 }
 export default App;

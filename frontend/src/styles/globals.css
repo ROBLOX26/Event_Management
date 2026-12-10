@@ -2,23 +2,149 @@
 
 @layer base {
     :root {
-        --vx-canvas: #F3F1FA;
-        --vx-sidebar: #F4F3FC;
-        --vx-surface: #FFFFFF;
-        --vx-navy: #1C214C;
-        --vx-navy-btn: #252B61;
-        --vx-pink: #EA47C8;
-        --vx-pink-deep: #D938B8;
-        --vx-violet: #8B5CF6;
-        --vx-muted: #8B8FA8;
-        --vx-border: #ECEBF5;
+        --ex-canvas: #f2f5fb;
+        --ex-shell: #ffffff;
+        --ex-sidebar: #f6f8fe;
+        --ex-surface: rgba(255, 255, 255, 0.94);
+        --ex-surface-soft: #f1f5f9;
+        --ex-border: #e2e8f0;
+        --ex-text: #0f172a;
+        --ex-muted: #64748b;
+        --ex-accent: #06b6d4;
+        --ex-emerald: #10b981;
+        --ex-violet: #8b5cf6;
+        --ex-glow: rgba(6, 182, 212, 0.14);
+    }
+
+    html[data-theme="dark"] {
+        --ex-canvas: #060913;
+        --ex-shell: #0b1120;
+        --ex-sidebar: #0d1528;
+        --ex-surface: rgba(15, 23, 42, 0.76);
+        --ex-surface-soft: rgba(30, 41, 59, 0.72);
+        --ex-border: rgba(148, 163, 184, 0.16);
+        --ex-text: #f8fafc;
+        --ex-muted: #94a3b8;
+        --ex-accent: #22d3ee;
+        --ex-emerald: #34d399;
+        --ex-violet: #a78bfa;
+        --ex-glow: rgba(34, 211, 238, 0.18);
     }
 
     body {
         font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background-color: #F3F1FA;
-        color: #1C214C;
+        background-color: var(--ex-canvas);
+        color: var(--ex-text);
+        transition: background-color 260ms ease, color 260ms ease;
     }
+}
+
+/* Midnight Glass surfaces */
+.ex-glass {
+    background: var(--ex-surface);
+    border: 1px solid var(--ex-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-theme="dark"] .ex-canvas-mesh {
+    background-color: #060913;
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.09), transparent 38%);
+}
+
+html[data-theme-preset="obsidian-gold"] .ex-canvas-mesh {
+    background-color: #090807;
+    background-image:
+        radial-gradient(circle at 14% 12%, rgba(251, 191, 36, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 16%, rgba(249, 115, 22, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.08), transparent 38%);
+}
+
+html[data-theme-preset="crimson-pulse"] .ex-canvas-mesh {
+    background-color: #0e0612;
+    background-image:
+        radial-gradient(circle at 14% 12%, rgba(251, 113, 133, 0.15), transparent 36%),
+        radial-gradient(circle at 86% 16%, rgba(192, 132, 252, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.09), transparent 38%);
+}
+
+html[data-theme-preset="aurora-forest"] .ex-canvas-mesh {
+    background-color: #050f0d;
+    background-image:
+        radial-gradient(circle at 14% 12%, rgba(52, 211, 153, 0.15), transparent 36%),
+        radial-gradient(circle at 86% 16%, rgba(163, 230, 53, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(45, 212, 191, 0.10), transparent 38%);
+}
+
+html[data-theme="light"] .ex-canvas-mesh {
+    background-color: #eef3fb;
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 94%, rgba(16, 185, 129, 0.08), transparent 38%);
+}
+
+html[data-theme-preset="royal-ivory"] .ex-canvas-mesh {
+    background-color: #f9f6f1;
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(236, 72, 153, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 94%, rgba(5, 150, 105, 0.08), transparent 38%);
+}
+
+/* Automatic Dark-Mode compatibility across all EventXpress subpages */
+html[data-theme="dark"] .bg-white:not(.ex-preserve) {
+    background-color: rgba(15, 23, 42, 0.78) !important;
+    backdrop-filter: blur(14px);
+}
+
+html[data-theme="dark"] [class*="bg-[#F"]:not(.ex-preserve),
+html[data-theme="dark"] [class*="bg-[#E"]:not(.ex-preserve) {
+    background-color: rgba(30, 41, 59, 0.72) !important;
+}
+
+html[data-theme="dark"] [class*="border-[#"]:not(.ex-preserve),
+html[data-theme="dark"] .border-slate-200:not(.ex-preserve),
+html[data-theme="dark"] .border-slate-100:not(.ex-preserve) {
+    border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-theme="dark"] [class*="text-[#1"]:not(.ex-preserve),
+html[data-theme="dark"] [class*="text-[#2"]:not(.ex-preserve),
+html[data-theme="dark"] [class*="text-[#3"]:not(.ex-preserve) {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] [class*="text-[#4"]:not(.ex-preserve),
+html[data-theme="dark"] [class*="text-[#5"]:not(.ex-preserve),
+html[data-theme="dark"] [class*="text-[#6"]:not(.ex-preserve) {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] [class*="text-[#8"]:not(.ex-preserve),
+html[data-theme="dark"] [class*="text-[#9"]:not(.ex-preserve),
+html[data-theme="dark"] [class*="text-[#A"]:not(.ex-preserve) {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background-color: rgba(15, 23, 42, 0.9) !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #64748b !important;
+}
+
+html[data-theme="dark"] tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.55) !important;
 }
 
 /* ==========================================================================
@@ -58,11 +184,11 @@
 @keyframes vxPulseDot {
     0%, 100% {
         transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(234, 71, 200, 0.55);
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55);
     }
     50% {
         transform: scale(1.15);
-        box-shadow: 0 0 0 5px rgba(234, 71, 200, 0);
+        box-shadow: 0 0 0 6px rgba(34, 211, 238, 0);
     }
 }
 
@@ -98,11 +224,11 @@
 @keyframes vxScanLine {
     0%, 100% {
         transform: translateY(4px);
-        opacity: 0.35;
+        opacity: 0.4;
     }
     50% {
-        transform: translateY(78px);
-        opacity: 0.95;
+        transform: translateY(86px);
+        opacity: 0.98;
     }
 }
 
@@ -224,9 +350,9 @@ tbody tr {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: #DCD9EE;
+    background: rgba(148, 163, 184, 0.35);
     border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #C4BFE2;
+    background: rgba(34, 211, 238, 0.55);
 }

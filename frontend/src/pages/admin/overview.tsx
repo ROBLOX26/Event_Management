@@ -28,25 +28,25 @@ export function AdminOverviewPage() {
     return (
         <div className="space-y-6">
             {/* Animated Executive Command Banner */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1B1B3A] via-[#262B5C] to-[#7E22CE] p-6 text-white shadow-[0_18px_45px_rgba(38,43,92,0.22)]">
-                <div className="vx-orb pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#E255F2]/30 blur-2xl" />
+            <div className="ex-preserve relative overflow-hidden rounded-3xl border border-cyan-500/25 bg-gradient-to-br from-slate-950 via-[#0E1930] to-cyan-950/60 p-6 text-white shadow-[0_18px_45px_rgba(0,0,0,0.4)]">
+                <div className="vx-orb pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-cyan-500/25 blur-2xl" />
                 <div className="relative flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-[#F9A8D4]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-[11px] font-bold text-cyan-300 ring-1 ring-cyan-400/30">
                             <Sparkles className="vx-float h-3.5 w-3.5" />
                             Organizer &amp; Admin Command Center
                         </span>
-                        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight">
+                        <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white">
                             Live Platform Revenue &amp; Attendance
                         </h2>
-                        <p className="mt-1 text-xs text-indigo-100/80">
+                        <p className="mt-1 text-xs text-slate-300">
                             Real-time ticket volume, payment channel distribution, and venue occupancy.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2.5">
                         <Link
                             to="/admin/events"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#EA47C8] to-[#D946EF] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-pink-500/25 transition hover:-translate-y-0.5"
+                            className="ex-preserve inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md shadow-cyan-500/25 transition hover:-translate-y-0.5"
                         >
                             <span>Manage Events</span>
                             <ArrowUpRight className="h-4 w-4" />
